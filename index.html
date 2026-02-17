@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management</title>
+    <style>
+        /* body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+
+        }
+thead th{
+    border: 1px solid;
+}
+        table {
+            width: 90vw;
+            border: 2px solid black;
+            border-radius: 20px;
+        }
+
+         td {
+            border: 1px solid;
+            padding: 5px;
+            font-size: 1em;
+            
+        }
+
+        td:hover {
+            background-color: rgb(64, 73, 83);
+            color: white;
+        }
+
+        table {
+            border-spacing: 0px;
+            text-align: center  ;
+        }
+
+        td {
+            width: 25vw;
+        }
+
+        #butn {
+            width: 70%;
+            position: absolute;
+            bottom: 0px;
+            left: 200px;
+            display: flex;
+            justify-content: space-between;
+
+        }
+
+    div button {
+            width: 100px;
+            height: 60px;
+            padding: 10px;
+            border-radius: 30px;
+            background-color: rgb(161, 155, 109);
+            margin: 20px;
+            font-size: 20px;
+        }
+        input{
+            width: 600px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: beige;
+            border: none;
+
+        }
+        input:hover{
+            box-shadow: 2px;
+        }
+        button{
+               width: 100px;
+            height: 30px;
+            padding: 10px;
+            border-radius: 30px;
+            background-color: rgb(161, 155, 109);
+            margin: 20px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+        #searchdiv{
+            display: flex;
+align-items: baseline;
+        } */
+                body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        table {
+            width: 90vw;
+            border-collapse: collapse;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 8px;
+        }
+
+        th {
+            cursor: pointer;
+            background-color: #ddd;
+        }
+
+        th:hover {
+            background-color: #bbb;
+        }
+
+        td:hover {
+            background-color: rgb(64, 73, 83);
+            color: white;
+        }
+
+        input {
+            width: 400px;
+            height: 35px;
+            border-radius: 8px;
+            background-color: beige;
+            border: none;
+            padding: 5px;
+        }
+
+        input:hover {
+            box-shadow: 0 0 5px gray;
+        }
+
+        button {
+            width: 100px;
+            height: 35px;
+            border-radius: 20px;
+            background-color: rgb(161, 155, 109);
+            margin: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: rgb(130, 125, 90);
+        }
+
+    </style>
+</head>
+
+<body>
+    <h2>Search For a Book:</h2>
+   <div id="searchdiv">
+     <input type="" id="searchedbook" placeholder="Enter Book Name">
+    <button onclick="searchbtn()">Search</button> 
+   </div>
+    <table width="500px">
+        <thead>
+            <th>Book Title</th>
+            <th>authors</td>
+            <th>status</th>
+            <th>categories</th>
+        </thead>
+
+        <tbody id="table">
+
+        </tbody>
+    </table>
+    <div id="butn">
+        
+         <button id="prev" onclick="pre()">
+            prev
+        </button>
+        <button id="nxt" onclick="nxt()">
+            next
+        </button>
+       
+    </div>
+</body>
+<script src="books.js">
+
+</script>
+<script>
+    var rows = 10;
+    let cp = 1;
+
+
+
+    function displaytable() {
+
+        let st = (cp - 1) * rows;
+        let end = st + 10;
+        var data = books.slice(st, end);
+        data.forEach(element => {
+            console.log("hello");
+
+
+            var row = document.createElement("tr");
+            var td = document.createElement("td");
+            var td1 = document.createElement("td");
+            var td2 = document.createElement("td");
+            var td3 = document.createElement("td");
+
+            td.innerText = element.title;
+            td1.innerText = element.authors;
+            td2.innerText = element.status;
+            td3.innerText = element.categories;
+
+            row.appendChild(td);
+            row.appendChild(td1);
+            row.appendChild(td2);
+            row.appendChild(td3);
+
+
+            document.getElementById("table").appendChild(row);
+
+        });
+    }
+    displaytable()
+    function cleartbl() {
+        document.getElementById("table").innerHTML = "";
+    }
+    function nxt() {
+        cp++;
+        cleartbl()
+        displaytable()
+
+    }
+    function pre() {
+        cp--;
+        cleartbl()
+
+        displaytable()
+
+    }
+    function sort(){
+         let st = (cp - 1) * rows;
+        let end = st + 10;
+        var data = books.slice(st, end);
+
+    }
+
+   function searchbtn(){
+     var find = document.getElementById("searchedbook").value;
+    console.log(find);
+   var book= books.find(function(ele){
+    if(ele.title==find||ele.authors==find){
+        console.log("yesss found itttt");
+        cleartbl()   
+         var row = document.createElement("tr");
+            var td = document.createElement("td");
+            var td1 = document.createElement("td");
+            var td2 = document.createElement("td");
+            var td3 = document.createElement("td");
+
+            td.innerText = ele  .title;
+            td1.innerText = ele .authors;
+            td2.innerText = ele .status;
+            td3.innerText = ele .categories;
+
+            row.appendChild(td);
+            row.appendChild(td1);
+            row.appendChild(td2);
+            row.appendChild(td3);
+
+
+            document.getElementById("table").appendChild(row);
+    }
+
+   });
+   console.log(book);
+   
+   }
+  
+  
+
+
+  function sortTable(k,index) {
+        var st = (cp - 1) * rows;
+        var end = st + 10;
+        var data = books.slice(start, end);
+       
+        if(index)
+    {
+
+        var x = document.getElementsByClassName("bi bi-arrow-up")[0];
+        x.className="bi bi-arrow-down";
+        data.sort(function (a1, a2) {
+            if (a1[k] > a2[k]) { return 1 }
+            else { return -1 }
+        })
+        index=false;
+         console.log(data);
+    }
+    else{
+        var x = document.getElementsByClassName("bi bi-arrow-down")[0];
+        x.className="bi bi-arrow-up";
+        data.sort(function (a1, a2) {
+            if (a1[k] < a2[k]) { return 1 }
+            else { return -1 }
+        })
+        index=true;
+         console.log(data);
+    }
+        clear_table();
+        displaytable(data);
+    }
+</script>
+
+</html>
